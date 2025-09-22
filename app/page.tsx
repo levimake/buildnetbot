@@ -42,7 +42,7 @@ const samplePrompts = [
   },
 ];
 
-export default function Home() { 
+export default function Home() {
   type ResultItem = {
     name: string;
     location: string;
@@ -59,9 +59,9 @@ export default function Home() {
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const chatContainerRef = useRef<HTMLDivElement>(null);
- 
+
   useEffect(() => {
-    if (chatContainerRef.current) { // Property 'scrollTop' does not exist on type 'never'.
+    if (chatContainerRef.current) {
       chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
     }
   }, [messages, isTyping]);
@@ -69,7 +69,7 @@ export default function Home() {
   const handleUserQuery = () => {
     const query = inputValue.trim();
     if (!query) return;
- 
+
     setMessages((prev) => [...prev, { from: 'user', text: query }]);
     setInputValue('');
     setIsTyping(true);
@@ -136,8 +136,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="flex-1">
-
+      <main className="flex-1 overflow-y-auto">
         <div className="h-full max-w-7xl mx-auto flex flex-col lg:flex-row gap-6">
           <div className="w-full lg:max-w-sm flex-shrink-0 p-4 sm:px-6 lg:px-8">
             <div className="bg-white rounded-xl shadow-sm p-5 h-full">
@@ -178,9 +177,9 @@ export default function Home() {
                   {msg.results && (
                     <div className="flex flex-col gap-3">
                       <p className="bg-slate-200 rounded-lg rounded-tl-none p-4 max-w-lg text-slate-800">Certainly! Here are the top results I found based on your request:</p>
-                      <div className="flex gap-4 overflow-x-auto pb-4">
+                      <div className="flex flex-wrap gap-4 pb-4">
                         {msg.results.map((item, i) => (
-                          <div key={i} className="bg-white border border-slate-200 rounded-lg p-4 w-64 flex-shrink-0">
+                          <div key={i} className="bg-white border border-slate-200 rounded-lg p-4 w-64">
                             <h4 className="font-bold text-slate-800">{item.name}</h4>
                             <p className="text-sm text-slate-600 mb-2">{item.location}</p>
                             <div className="flex items-center gap-1 text-amber-500 mb-3">
@@ -213,7 +212,7 @@ export default function Home() {
             </div>
 
             <div className="border-t border-slate-200 p-4 bg-white">
-                <div className="flex items-center space-x-3">
+              <div className="flex items-center space-x-3">
                 <input
                   type="text"
                   value={inputValue}
@@ -224,10 +223,10 @@ export default function Home() {
                 />
                 <button onClick={handleUserQuery} className="bg-blue-600 hover:bg-blue-700 text-white rounded-full p-3 flex-shrink-0 transition">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
                   </svg>
                 </button>
-                </div>
+              </div>
             </div>
           </div>
         </div>
