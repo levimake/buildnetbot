@@ -136,7 +136,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="flex-1 overflow-y-auto">
+      <main className="flex-1 ">
         <div className="h-full max-w-7xl mx-auto flex flex-col lg:flex-row gap-6">
           <div className="w-full lg:max-w-sm flex-shrink-0 p-4 sm:px-6 lg:px-8">
             <div className="bg-white rounded-xl shadow-sm p-5 h-full">
